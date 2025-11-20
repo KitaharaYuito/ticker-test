@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
@@ -77,6 +78,7 @@ func main() {
 	go monitorTask()
 
 	r := gin.Default()
+	r.Use(cors.Default())
 	r.GET("/history", historyHandler)
 
 	fmt.Println("サーバー起動！ http://localhost:8080/history")
